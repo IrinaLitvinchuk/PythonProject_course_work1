@@ -4,9 +4,14 @@ import requests
 import logging
 import pandas as pd
 
-def filter_by_date():
-    """ Функция фильтрации данных по дате"""
-    pass
+
+def filter_by_date(dataframe, date_time_str):
+    """Фильтрует записи по дате и времени, указанному строкой формата DD-MM-YYYY HH:MM:SS."""
+    date_time_obj = datetime.strptime(date_time_str, '%d.%m.%Y %H:%M:%S')
+    filtered_df = dataframe[dataframe['Дата операции'].dt.date == date_time_obj.date()]
+    #print(filtered_df)
+    return filtered_df
+
 
 
 def get_card_info():
