@@ -2,7 +2,7 @@
 import os.path
 
 import pandas as pd
-from utils import filter_by_date
+from utils import filter_by_date, get_card_info, get_top_transactions
 
 def load_excel_data(file_path):
     """Функция загружает данные из excel-файла и обрабатывает их в DataFrame."""
@@ -26,10 +26,9 @@ def get_greeting_by_hour(hour):
         return "Доброй ночи"
 
 
-
-df = load_excel_data(r'../data/operations.xlsx')
-
-filtered_df = filter_by_date(dataframe=df, date_time_str='30.12.2021 17:50:17')
-
-
-
+# df = load_excel_data(r'../data/operations.xlsx')
+#
+# filtered_df = filter_by_date(dataframe=df, date_time_str='30.12.2021 17:50:17')
+#
+# print(get_card_info(filtered_df))
+# print(get_top_transactions(filtered_df))
